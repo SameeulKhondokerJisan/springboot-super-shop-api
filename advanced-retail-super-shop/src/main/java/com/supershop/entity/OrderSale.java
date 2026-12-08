@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 @Entity
 @Getter
 @Setter
@@ -19,6 +22,8 @@ public class OrderSale {
 
     private Integer quantity;
 
-    private Double totalPrice;
+    @Column(precision = 19, scale = 2)
+    private BigDecimal totalPrice;
 
+    private LocalDateTime createdAt;
 }

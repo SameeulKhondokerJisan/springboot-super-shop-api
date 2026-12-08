@@ -1,8 +1,12 @@
 package com.supershop.controller;
 
-import com.supershop.entity.*;
+import com.supershop.entity.Customer;
+import com.supershop.entity.OrderSale;
+import com.supershop.entity.Product;
 import com.supershop.service.ShopService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,33 +19,35 @@ public class ShopController {
     private final ShopService service;
 
     @PostMapping("/product")
-    public Product addProduct(@RequestBody Product p){
+    @ResponseStatus(HttpStatus.CREATED)
+    public Product addProduct(@Valid @RequestBody Product p) {
         return service.addProduct(p);
     }
 
     @PostMapping("/customer")
-    public Customer addCustomer(@RequestBody Customer c){
+    @ResponseStatus(HttpStatus.CREATED)
+    public Customer addCustomer(@Valid @RequestBody Customer c) {
         return service.addCustomer(c);
     }
 
     @PostMapping("/order")
-    public OrderSale order(
-            @RequestParam Long productId,
-            @RequestParam Long customerId,
-            @RequestParam int qty){
-
-        return service.createOrder(productId,customerId,qty);
-
+    @ResponseStatus(HttpStatus.CREATED)
+    public OrderSale order(@RequestParam Long productId, @RequestParam Long customerId, @RequestParam int qty) {
+        return service.createOrder(productId, customerId, qty);
     }
 
     @GetMapping("/products")
-    public List<Product> products(){
+    public List<Product> products() {
         return service.getProducts();
     }
 
-    @GetMapping("/orders")
-    public List<OrderSale> orders(){
-        return service.getOrders();
+    @GetMapping("/customers")
+    public List<Customer> customers() {
+        return service.getCustomers();
     }
 
+    @GetMapping("/orders")
+    public List<OrderSale> orders() {
+        return service.getOrders();
+    }
 }
