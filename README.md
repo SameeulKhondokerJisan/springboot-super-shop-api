@@ -8,6 +8,7 @@ A Spring Boot REST API for a retail shop: products with stock, customers, and or
 
 - Products with a price and a stock level, and customers
 - Orders that reduce stock and store the total price (`BigDecimal`, two decimal places)
+- Input checks: prices must have at most two decimal places, text fields have length limits, and an `id` sent when creating a product or customer is ignored, so it cannot overwrite an existing record
 - Input checks: quantity must be at least 1 (400), an unknown product or customer returns 404, ordering more than the stock returns 409, and invalid product fields return 400 with the field errors. Errors use the RFC 9457 problem format.
 - OpenAPI description and Swagger UI
 - API tests with MockMvc against an in-memory H2 database, run by GitHub Actions on every push and pull request
@@ -58,7 +59,7 @@ cd advanced-retail-super-shop
 ./mvnw verify
 ```
 
-The tests use an in-memory H2 database, so they need no MySQL server. They cover stock and totals after an order, orders larger than the stock, zero and negative quantities, unknown products and customers, and invalid product fields.
+The tests use an in-memory H2 database, so they need no MySQL server. They cover stock and totals after an order, orders larger than the stock, zero and negative quantities, unknown products and customers, invalid product fields, prices with more than two decimals, and create requests that carry an existing id.
 
 ## Project structure
 

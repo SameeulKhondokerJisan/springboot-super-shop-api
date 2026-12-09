@@ -109,4 +109,26 @@ class ShopApiTests {
                 .andExpect(jsonPath("$.errors.price").exists())
                 .andExpect(jsonPath("$.errors.stock").exists());
     }
+
+    @Test
+    void pricesWithMoreThanTwoDecimalsAreRejected() throws Exception {
+        mvc.perform(post("/shop/product").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name": "Tea", "price": 1.239, "stock": 3}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.price").exists());
+    }
+
+    @Test
+    void creatingAProductWithAnExistingIdDoesNotOverwriteIt() throws Exception {
+        long flour = product("Flour", "1.80", 5);
+        long created = create("/shop/product", """
+                {"id": %d, "name": "Flour copy", "price": 0.10, "stock": 0}
+                """.formatted(flour));
+        assertThat(created).isNotEqualTo(flour);
+        assertThat(stock(flour)).isEqualTo(5);
+        assertThat(products.findById(flour).orElseThrow().getPrice()).isEqualByComparingTo("1.80");
+    }
 }
+

@@ -26,10 +26,13 @@ public class ShopService {
     private final OrderRepository orderRepo;
 
     public Product addProduct(Product p) {
+        // An id in the request body would make save() overwrite that product's price and stock.
+        p.setId(null);
         return productRepo.save(p);
     }
 
     public Customer addCustomer(Customer c) {
+        c.setId(null);
         return customerRepo.save(c);
     }
 
